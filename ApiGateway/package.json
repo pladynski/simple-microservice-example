@@ -10,7 +10,7 @@
   "author": "Kasun Vithanage",
   "license": "MIT",
   "dependencies": {
-    "axios": "^0.18.0",
+    "@graft/pypi-quote-service_1cp566": "1.0.0",
     "cors": "^2.8.4",
     "express": "^4.16.3"
   }

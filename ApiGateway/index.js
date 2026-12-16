@@ -1,10 +1,14 @@
 const express = require('express')
-const axios = require('axios')
 const cors = require('cors')
+const { GraftConfig, QuoteService } = require('@graft/pypi-quote-service_1cp566')
 const app = express()
 
 // Get the quotes api from the environment(refer docker-compose.yml)
 const QUOTES_API_GATEWAY = process.env.QUOTES_API
+
+// Call the quote service through its graft (Graftcode Gateway WebSocket, e.g. ws://localhost:5000/ws)
+GraftConfig.host = QUOTES_API_GATEWAY
+GraftConfig.stateless = true
 
 // Use CORS to prevent Cross-Origin Requets issue
 app.use(cors())
@@ -17,11 +21,10 @@ app.get('/api/status', (req, res) => {
 // Returns a random quote from the quote api
 app.get('/api/randomquote',async (req, res) => {
     try {
-        const url = QUOTES_API_GATEWAY + '/api/quote'
-        const quote = await axios.get(url)
+        const quote = await QuoteService.quote()
         return res.json({
             time: Date.now(),
-            quote: quote.data
+            quote: {quote: quote.quote, by: quote.by}
         })
     } catch (error) {
         console.log(error)
